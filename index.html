@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio de Documentos - 1862 Perú Hoy</title>
+    
+    <!-- IMPORTANTE: Mantén esta línea en tu HTML. Carga Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconos (Mantener en HTML) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Si tienes tu archivo separado, descomenta esta línea: -->
+    <!-- <link rel="stylesheet" href="estilos.css"> -->
+
+    <!-- INICIO DEL CONTENIDO PARA TU ARCHIVO 'estilos.css' -->
+    <!-- Copia lo que hay DENTRO de estas etiquetas <style> a tu archivo .css -->
+    <style>
+        /* Configuración de colores personalizada */
+        :root {
+            --brand-blue: #008bff;
+            --brand-dark: #0069c0;
+        }
+        /* Clases utilitarias personalizadas */
+        .text-brand { color: var(--brand-blue); }
+        .bg-brand { background-color: var(--brand-blue); }
+        .bg-brand-dark { background-color: var(--brand-dark); }
+        .hover-bg-brand-dark:hover { background-color: var(--brand-dark); }
+        
+        /* Animación suave para el modal */
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Efecto de escala al abrir */
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+    <!-- FIN DEL CONTENIDO PARA 'estilos.css' -->
+
+</head>
+<body class="bg-slate-50 text-slate-700 flex flex-col min-h-screen font-sans">
+
+    <!-- Header -->
+    <header class="bg-brand text-white shadow-lg">
+        <div class="max-w-4xl mx-auto px-6 py-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">1862 Perú Hoy</h1>
+            <p class="text-blue-100 text-lg">Repositorio de Documentos Digitales</p>
+            <p class="text-sm text-blue-200 mt-1">Recursos para el desarrollo sostenible</p>
+        </div>
+    </header>
+
+    <!-- Navegación Sticky (Barra que se pega arriba) -->
+    <nav class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex justify-center space-x-1 md:space-x-8 py-3 overflow-x-auto">
+                <a href="#inicio" class="px-4 py-2 text-slate-600 hover:text-brand hover:bg-blue-50 rounded-md transition-colors font-medium text-sm md:text-base whitespace-nowrap">
+                    Inicio
+                </a>
+                <a href="#documentos" class="px-4 py-2 text-slate-600 hover:text-brand hover:bg-blue-50 rounded-md transition-colors font-medium text-sm md:text-base whitespace-nowrap">
+                    Documentos
+                </a>
+                <a href="#contacto" onclick="mostrarModalContacto()" class="px-4 py-2 text-slate-600 hover:text-brand hover:bg-blue-50 rounded-md transition-colors font-medium text-sm md:text-base whitespace-nowrap cursor-pointer">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 py-8 space-y-12">
+        
+        <!-- Sección Inicio -->
+        <section id="inicio" class="bg-white rounded-xl shadow-sm p-6 md:p-8 border-l-4 border-[#008bff]">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <i data-lucide="library" class="text-brand"></i>
+                Bienvenido al Repositorio
+            </h2>
+            <p class="text-gray-600 leading-relaxed">
+                Este espacio reúne documentos clave sobre desarrollo sostenible, economía y sociedad en Perú. 
+                Explora y descarga recursos fundamentales para apoyar iniciativas locales y comprender mejor 
+                el contexto actual desde una perspectiva histórica y analítica.
+            </p>
+        </section>
+
+        <!-- Sección Documentos -->
+        <section id="documentos">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2 px-2">
+                <i data-lucide="file-text" class="text-brand"></i>
+                Documentos Disponibles
+            </h2>
+            
+            <!-- Grid responsivo: 1 col en móvil, 2 en tablet, 3 en escritorio -->
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                
+                <!-- Documento 1 -->
+                <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-slate-100 flex flex-col h-full overflow-hidden group">
+                    <div class="h-2 bg-brand w-full"></div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="inline-block bg-blue-100 text-brand text-xs font-semibold px-2 py-1 rounded-full mb-2">Economía</span>
+                            <h3 class="text-lg font-bold text-gray-800 group-hover:text-brand transition-colors">Informe Anual 2023</h3>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-grow">
+                            Un análisis detallado de las tendencias económicas y de desarrollo sostenible en Perú durante el último año fiscal.
+                        </p>
+                        <button onclick="mostrarMensajePatrocinio('Informe Anual 2023')" class="w-full mt-auto flex items-center justify-center gap-2 bg-white border border-[#008bff] text-brand py-2 px-4 rounded-lg hover:bg-brand hover:text-white transition-all duration-300 font-medium">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Descargar PDF
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Documento 2 -->
+                <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-slate-100 flex flex-col h-full overflow-hidden group">
+                    <div class="h-2 bg-brand w-full"></div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="inline-block bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded-full mb-2">Social</span>
+                            <h3 class="text-lg font-bold text-gray-800 group-hover:text-brand transition-colors">Proyectos Comunitarios</h3>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-grow">
+                            Guía práctica con recursos y metodologías para implementar iniciativas de desarrollo local efectivas.
+                        </p>
+                        <button onclick="mostrarMensajePatrocinio('Guía de Proyectos')" class="w-full mt-auto flex items-center justify-center gap-2 bg-white border border-[#008bff] text-brand py-2 px-4 rounded-lg hover:bg-brand hover:text-white transition-all duration-300 font-medium">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Descargar PDF
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Documento 3 -->
+                <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-slate-100 flex flex-col h-full overflow-hidden group">
+                    <div class="h-2 bg-brand w-full"></div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="inline-block bg-teal-100 text-teal-700 text-xs font-semibold px-2 py-1 rounded-full mb-2">Medio Ambiente</span>
+                            <h3 class="text-lg font-bold text-gray-800 group-hover:text-brand transition-colors">Cambio Climático Amazonía</h3>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-grow">
+                            Estudio profundo sobre impactos ecológicos y soluciones sostenibles para la región amazónica peruana.
+                        </p>
+                        <button onclick="mostrarMensajePatrocinio('Estudio Amazonía')" class="w-full mt-auto flex items-center justify-center gap-2 bg-white border border-[#008bff] text-brand py-2 px-4 rounded-lg hover:bg-brand hover:text-white transition-all duration-300 font-medium">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Descargar PDF
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="max-w-4xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>&copy; 2025 1862 Perú Hoy. Todos los derechos reservados.</p>
+            <div class="flex gap-4 mt-2 md:mt-0">
+                <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+                <a href="#" class="hover:text-white transition-colors">Términos</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Patrocinio (Reemplazo de Alert) -->
+    <!-- Se ha vaciado el contenido para que JavaScript lo inyecte dinámicamente -->
+    <div id="modalPatrocinio" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 px-4">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative overflow-hidden">
+            <!-- Decoración de fondo -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-brand"></div>
+            
+            <div class="text-center modal-dynamic-content">
+                <!-- Contenido inyectado por JS (QR, contacto, etc.) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Funcionalidad -->
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Función central para mostrar el contenido dinámico en la modal
+        function mostrarContenidoModal(type, docName = null) {
+            const modal = document.getElementById('modalPatrocinio');
+            const contentDiv = modal.querySelector('.modal-dynamic-content');
+            
+            let htmlContent = '';
+
+            if (type === 'patrocinio') {
+                // Contenido para Patrocinio (Muestra el QR de Yape)
+                htmlContent = `
+                    <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 mb-4">
+                        <i data-lucide="wallet" class="h-6 w-6 text-brand"></i> 
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">¡Apóyanos vía Yape!</h3>
+                    <p class="text-gray-500 mb-4 text-sm leading-relaxed">
+                        Escanea el código QR para realizar tu contribución y mantener este repositorio gratuito.
+                    </p>
+                    
+                    <!-- Código QR de Yape -->
+                    <div class="flex justify-center mb-6 p-2 bg-white rounded-xl border-4 border-purple-200 shadow-xl">
+                        <img src="img/Yape.jpeg"/>
+                    </div>
+                    
+                    ${docName ? `<p class="text-sm font-medium text-brand mb-4">Continúas la descarga después de cerrar: ${docName}</p>` : ''}
+
+                    <button onclick="cerrarModal()" class="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3 px-4 rounded-lg shadow-md transition-colors duration-200">
+                        Volver a Documentos
+                    </button>
+                `;
+            } else if (type === 'contacto') {
+                // Contenido para Contacto
+                 htmlContent = `
+                    <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 mb-4">
+                        <i data-lucide="send" class="h-6 w-6 text-brand"></i> 
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Contáctanos</h3>
+                    <p class="text-gray-500 mb-6 text-sm leading-relaxed">
+                        Para consultas o colaboraciones, por favor escríbenos a 
+                        <a href="mailto:contacto@1862peruhoy.com" class="text-brand hover:underline font-medium">contacto@1862peruhoy.com</a>.
+                    </p>
+                    <button onclick="cerrarModal()" class="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3 px-4 rounded-lg shadow-md transition-colors duration-200">
+                        Entendido
+                    </button>
+                `;
+            }
+            
+            contentDiv.innerHTML = htmlContent;
+            lucide.createIcons(); // Vuelve a inicializar los iconos Lucide para el nuevo contenido
+            modal.classList.add('active');
+        }
+
+        // Funciones de punto de entrada
+        function mostrarMensajePatrocinio(docName) {
+            mostrarContenidoModal('patrocinio', docName);
+        }
+        
+        function mostrarModalContacto() {
+             mostrarContenidoModal('contacto');
+        }
+
+        function cerrarModal() {
+            const modal = document.getElementById('modalPatrocinio');
+            modal.classList.remove('active');
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        document.getElementById('modalPatrocinio').addEventListener('click', function(e) {
+            if (e.target === this) {
+                cerrarModal();
+            }
+        });
+    </script>
+</body>
+</html>
